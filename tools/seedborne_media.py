@@ -3,7 +3,7 @@
 
 - STOVE (released 2026-11, https://store.onstove.com/ko/games/106576): the key art (book and sprout logo) and the
   Korean screenshots, read straight from the store page. The key art is the card cover and the portrait card.
-- Steam (coming 2026-12-08, https://store.steampowered.com/app/5578430/): the main capsule from the store page, and
+- Steam (released 2026-12-12, https://store.steampowered.com/app/5578430/): the main capsule from the store page, and
   from the Steam kit (~/project/RandomWorldRPG-Godot/marketing/steam_20261106/art) the text-free library hero and the
   logo for the top banner, plus a few 1920x1080 screenshots for the gallery.
 

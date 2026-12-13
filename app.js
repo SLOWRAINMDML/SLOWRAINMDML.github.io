@@ -127,7 +127,7 @@ function ctaLabel(game, short) {
 
 function ctaIcon(game) {
   if (game.platform === "roblox") return ICON.roblox;
-  if (game.cta) return game.cta.store === "stove" ? '<span class="stove-mark" aria-hidden="true">S</span>' : "";
+  if (game.cta?.store === "stove") return '<span class="stove-mark" aria-hidden="true">S</span>';
   return game.url ? ICON.steam : "";
 }
 
@@ -140,9 +140,13 @@ function ctaAttrs(game) {
   return game.url ? `href="${esc(game.url)}" target="_blank" rel="noopener"` : 'href="#contact" data-to-contact';
 }
 
-// More stores for the same game, e.g. a Steam wishlist next to "buy on STOVE".
+// Keep the compact card label when switching to the selected store.
+function storeAction(game, link) {
+  return { ...game, url: link.url, cta: { ...game.cta, ...link } };
+}
+
 function extraLinks(game) {
-  return (game.links || []).map(link => `<a class="pixel-button ${link.store === "steam" ? "steam" : "roblox"}" href="${esc(link.url)}" target="_blank" rel="noopener">${link.store === "steam" ? ICON.steam : ""}${esc(pick(link.label))} <span aria-hidden="true">↗</span></a>`).join("");
+  return (game.links || []).map(link => ctaButton(storeAction(game, link))).join("");
 }
 
 function ctaButton(game) {
@@ -328,7 +332,9 @@ function renderFilters() {
 
 function cardHTML(game, index) {
   const tags = `<div class="tags">${game.tags.map(tag => `<span class="tag">${esc(t("tags")[tag] || tag)}</span>`).join("")}</div>`;
-  const play = `<a class="play-link" ${ctaAttrs(game)} aria-label="${esc(ctaLabel(game))}: ${esc(pick(game.title))}">${ctaIcon(game)}${esc(ctaLabel(game, true))} ${game.url || game.request ? "↗" : "↓"}</a>`;
+  const selected = game.links?.find(link => link.store === state.platform);
+  const action = selected ? storeAction(game, selected) : game;
+  const play = `<a class="play-link" ${ctaAttrs(action)} aria-label="${esc(ctaLabel(action))}: ${esc(pick(game.title))}">${ctaIcon(action)}${esc(ctaLabel(action, true))} ${action.url || action.request ? "↗" : "↓"}</a>`;
   const open = `<button class="card-hit" type="button" data-open="${esc(game.id)}" aria-label="${esc(t("openGame")(pick(game.title)))}"></button>`;
   const delay = `style="animation-delay:${Math.min(index, 12) * 40}ms"`;
   const alt = game.gallery?.[1] && !isPC(game) ? `<img class="alt" src="${esc(game.gallery[1])}" alt="" loading="lazy">` : "";
