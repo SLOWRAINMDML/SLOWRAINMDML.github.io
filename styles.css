@@ -333,6 +333,8 @@ h2 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.2; letter-spac
 .contact-card--instagram .contact-icon { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
 .contact-card--steam { --brand: #1b2838; }
 .contact-card--roblox { --brand: #111; }
+/* An odd last card takes the whole row instead of leaving a hole beside it. */
+.contact-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .contact-card .arrow { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--ink-faint); transition: transform .2s, color .2s; }
 .contact-card:hover .arrow { transform: translate(4px, calc(-50% - 4px)); color: var(--brand); }
 
